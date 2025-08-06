@@ -29,6 +29,7 @@ import {
 } from '../tools/memoryTool.js';
 import { WebSearchTool } from '../tools/web-search.js';
 import { SetThinkingBudgetTool } from '../tools/set-thinking-budget.js';
+import { GetThinkingBudgetTool } from '../tools/get-thinking-budget.js';
 import { GeminiClient } from '../core/client.js';
 import { FileDiscoveryService } from '../services/fileDiscoveryService.js';
 import { GitService } from '../services/gitService.js';
@@ -713,6 +714,7 @@ export class Config {
     registerCoreTool(MemoryTool);
     registerCoreTool(WebSearchTool, this);
     registerCoreTool(SetThinkingBudgetTool, this);
+    registerCoreTool(GetThinkingBudgetTool, this);
 
     await registry.discoverAllTools();
     return registry;
