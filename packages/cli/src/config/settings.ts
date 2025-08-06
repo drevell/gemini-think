@@ -88,6 +88,7 @@ export interface Settings {
   autoConfigureMaxOldSpaceSize?: boolean;
   /** The model name to use (e.g 'gemini-9.0-pro') */
   model?: string;
+  thinkingBudget?: number;
 
   // Git-aware file filtering settings
   fileFiltering?: {

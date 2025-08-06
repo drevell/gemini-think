@@ -42,6 +42,7 @@ const logger = {
 
 export interface CliArgs {
   model: string | undefined;
+  thinkingBudget: number | undefined;
   sandbox: boolean | string | undefined;
   sandboxImage: string | undefined;
   debug: boolean | undefined;
@@ -79,6 +80,13 @@ export async function parseArguments(): Promise<CliArgs> {
       type: 'string',
       description: `Model`,
       default: process.env.GEMINI_MODEL,
+    })
+    .option('thinking-budget', {
+      alias: 'b',
+      type: 'number',
+      description:
+        'The maximum number of tokens to use for thinking. -1 for dynamic.',
+      default: 32768,
     })
     .option('prompt', {
       alias: 'p',
@@ -442,6 +450,7 @@ export async function loadCliConfig(
     fileDiscoveryService: fileService,
     bugCommand: settings.bugCommand,
     model: argv.model || settings.model || DEFAULT_GEMINI_MODEL,
+    thinkingBudget: argv.thinkingBudget || settings.thinkingBudget,
     extensionContextFilePaths,
     maxSessionTurns: settings.maxSessionTurns ?? -1,
     experimentalAcp: argv.experimentalAcp || false,

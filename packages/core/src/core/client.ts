@@ -316,6 +316,7 @@ export class GeminiClient {
             ...this.generateContentConfig,
             thinkingConfig: {
               includeThoughts: true,
+              thinkingBudget: this.config.getThinkingBudget(),
             },
           }
         : this.generateContentConfig;

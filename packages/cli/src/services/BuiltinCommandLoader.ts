@@ -27,6 +27,7 @@ import { memoryCommand } from '../ui/commands/memoryCommand.js';
 import { privacyCommand } from '../ui/commands/privacyCommand.js';
 import { quitCommand } from '../ui/commands/quitCommand.js';
 import { restoreCommand } from '../ui/commands/restoreCommand.js';
+import { setCommand } from '../ui/commands/setCommand.js';
 import { statsCommand } from '../ui/commands/statsCommand.js';
 import { themeCommand } from '../ui/commands/themeCommand.js';
 import { toolsCommand } from '../ui/commands/toolsCommand.js';
@@ -70,6 +71,7 @@ export class BuiltinCommandLoader implements ICommandLoader {
       privacyCommand,
       quitCommand,
       restoreCommand(this.config),
+      setCommand,
       statsCommand,
       themeCommand,
       toolsCommand,

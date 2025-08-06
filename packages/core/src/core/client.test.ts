@@ -204,6 +204,7 @@ describe('Gemini Client (client.ts)', () => {
       getWorkspaceContext: vi.fn().mockReturnValue({
         getDirectories: vi.fn().mockReturnValue(['/test/dir']),
       }),
+      getThinkingBudget: vi.fn().mockReturnValue(undefined),
       getGeminiClient: vi.fn(),
       setFallbackMode: vi.fn(),
     };
